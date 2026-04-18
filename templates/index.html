@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HootCorp — Member Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d1117;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 44px 48px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .card-icon { font-size: 2.2rem; margin-bottom: 16px; }
+
+        h1 {
+            font-size: 1.3rem;
+            color: #e6edf3;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: #6e7681;
+            font-size: 0.84rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1f6feb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: #388bfd; }
+
+        form { display: inline; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-icon">&#128737;</div>
+    <h1>HootCorp Member Portal</h1>
+    <p class="sub">Access is granted based on your membership level. Request an access token to continue.</p>
+
+    <form method="POST" action="/login">
+        <button type="submit" class="btn">Get Access Token</button>
+    </form>
+</div>
+
+</body>
+</html>

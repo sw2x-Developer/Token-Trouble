@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HootCorp — Member Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d1117;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #c9d1d9;
+            min-height: 100vh;
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 13px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo { color: #58a6ff; font-weight: 700; font-size: 1.05rem; letter-spacing: 1px; }
+        .logo em { color: #6e7681; font-weight: 400; font-style: normal; font-size: 0.85rem; }
+
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+        .role-pill {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            color: #8b949e;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-logout {
+            color: #6e7681;
+            text-decoration: none;
+            font-size: 0.82rem;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 5px 14px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-logout:hover { border-color: #f85149; color: #f85149; }
+
+        /* ── Content ── */
+        .container {
+            max-width: 680px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        /* ── Access denied ── */
+        .denied-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .denied-card .icon { font-size: 3rem; opacity: 0.4; margin-bottom: 18px; }
+        .denied-card h2 { color: #6e7681; font-size: 1.1rem; margin-bottom: 10px; }
+        .denied-card p  { color: #3d444d; font-size: 0.88rem; line-height: 1.6; }
+
+        /* ── Flag panel ── */
+        .flag-panel {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 36px;
+            text-align: center;
+        }
+
+        .flag-panel .fp-tag {
+            display: inline-block;
+            background: #0d2a0d;
+            color: #3fb950;
+            border: 1px solid #2d6a2d;
+            border-radius: 4px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            padding: 3px 12px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .flag-panel h2 { color: #3fb950; font-size: 1rem; margin-bottom: 18px; }
+
+        .flag-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.25rem;
+            color: #3fb950;
+            font-weight: bold;
+            background: #0a1a0a;
+            padding: 14px 28px;
+            border-radius: 6px;
+            border: 1px solid #2d6a2d;
+            display: inline-block;
+            word-break: break-all;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+            50%       { box-shadow: 0 0 16px 2px rgba(63,185,80,0.12); }
+        }
+
+        /* ── Error ── */
+        .error-box {
+            background: #1f1107;
+            border: 1px solid #9e6a03;
+            border-radius: 6px;
+            padding: 12px 18px;
+            color: #e3b341;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">HootCorp <em>/ Member Portal</em></div>
+    <div class="topbar-right">
+        {% if role %}
+        <div class="role-pill">role: {{ role }}</div>
+        {% endif %}
+        <a href="/" class="btn-logout">&#8592; Home</a>
+    </div>
+</div>
+
+<div class="container">
+
+    {% if error %}
+    <div class="error-box">&#9888; {{ error }}</div>
+    {% endif %}
+
+    {% if flag %}
+
+    <div class="flag-panel">
+        <div class="fp-tag">ACCESS GRANTED</div>
+        <h2>&#128274; Restricted Content Unlocked</h2>
+        <div class="flag-value">{{ flag }}</div>
+    </div>
+
+    {% else %}
+
+    <div class="denied-card">
+        <div class="icon">&#128274;</div>
+        <h2>Access Denied</h2>
+        <p>Your membership level does not permit access to this content.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
